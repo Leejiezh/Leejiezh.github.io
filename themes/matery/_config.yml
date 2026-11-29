@@ -287,17 +287,6 @@ postCalendar: true
 
 # 畅言需要备案。
 
-# the Gitalk config，default disabled
-# Gitalk 评论模块的配置，默认为不激活
-gitalk:
-  enable: true
-  owner: leejiezh
-  repo: leejiezh.github.io
-  oauth:
-    clientId: Ov23lir208erQF37l9rS
-    clientSecret: 3049d1955153263823b35f432124e5e706206baf
-  admin: leejiezh
-
 # the Gitment config，default disabled
 # Gitment 评论模块的配置，默认为不激活
 gitment:
