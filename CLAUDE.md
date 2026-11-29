@@ -11,7 +11,7 @@ Hexo 8 static blog publishing Chinese technical posts to https://leejiezh.github
 - `dev` is the source branch: `source/`, `themes/`, configs, and `package.json`.
 - `main` is the **generated site only** (HTML, `libs/`, `medias/`), served by GitHub Pages. Never edit `main` by hand or merge source into it.
 - `hexo deploy` (via `hexo-deployer-git`) force-pushes `public/` to `main` of `https://github.com/Leejiezh/Leejiezh.github.io`.
-- The HTML/assets tracked at the repo root on `dev` (`index.html`, `404.html`, `2022/`, `2024/`, `tags/`, etc.) are stale leftovers from an old deployment. Do not edit them; the real build output is `public/`, which is gitignored.
+- The HTML/assets tracked at the repo root on `dev` (`index.html`, `404.html`, `2022/`, `2024/`, `tags/`, `css/`, `js/`, `libs/`, `medias/`, etc.) are stale leftovers from an old deployment. They are byte-identical to what `themes/matery/source/` provides and are **not** read by Hexo. Do not edit them; the real build output is `public/`, which is gitignored.
 - There is no CI build — only Dependabot. Deployment is manual.
 - `db.json`, `public/`, and `.deploy_git/` are gitignored; `.idea/` is untracked IDE state and should not be committed.
 
@@ -33,7 +33,7 @@ There is no test or lint suite.
 ## Content structure
 
 - Posts: `source/_posts/<标题>.md`. With `post_asset_folder: true`, a new post also gets a sibling folder `source/_posts/<标题>/` for its images, referenced in Markdown as `{% asset_img image-name.png alt text %}`.
-- Cover images: set `img:` in front matter to a path under `/medias/featureimages/` (the theme's `post-cover.ejs`/`index-cover.ejs` read `page.img`). `medias/` holds shared assets: covers, avatar, banner, logo, reward QR codes.
+- Cover images: set `img:` in front matter to a path under `/medias/featureimages/`, and put the actual file in `themes/matery/source/medias/featureimages/` (the theme's `post-cover.ejs`/`index-cover.ejs` read `page.img`). This is the only `medias/` that reaches the build — the root-level `medias/` is the stale copy. Shared assets (avatar, banner, logo, reward QR codes) live in the same theme `source/medias/` tree. A cover referenced in front matter but missing from disk silently produces a 404 image.
 - Standalone pages (about, contact, friends, tags, categories, archives, 404) live at `source/<name>/index.md` with `layout: "<name>"`/`type: "<name>"`. Friend links are data in `source/_data/friends.json`.
 - Permalinks are `:year/:month/:day/:title/`, so Chinese post titles remain in the generated URLs.
 
